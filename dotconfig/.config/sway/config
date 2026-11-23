@@ -79,7 +79,7 @@ bindsym XF86Display exec $reset-displays
 bindsym $mod+Space exec $toggle-keyboard-layout
 
 # Toggle touchpad with F11
-bindsym F11 exec $toggle-touchpad
+bindsym XF86LinkPhone exec $toggle-touchpad
 
 # Lock screen
 bindsym $mod+Shift+n exec $lock
