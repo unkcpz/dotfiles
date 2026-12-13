@@ -32,6 +32,7 @@
   vim
   netcat-openbsd
   tmux
+  shellcheck-minimal
 ])
 ++ (with pkgs; [
   devenv
