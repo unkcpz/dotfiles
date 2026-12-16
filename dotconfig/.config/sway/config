@@ -160,3 +160,4 @@ for_window [class="^confirm$"] floating enable
 for_window [class="^dialog$"] floating enable
 for_window [title="^Authentication Required$"] floating enable
 for_window [app_id="wdisplays"] floating enable
+for_window [class="zoom" title="annotate_toolbar"] floating enable, sticky enable
