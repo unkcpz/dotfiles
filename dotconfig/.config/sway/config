@@ -2,7 +2,7 @@ set $mod Mod1
 set $term kitty
 set $browser firefox
 set $bg_image $HOME/.config/wallpaper/rick-and-morty-background.jpg
-set $xremap $HOME/.config/xremap.yml
+set $xremap_config $HOME/.config/xremap.yml
 set $power_menu $HOME/.config/bin/power-menu.sh
 set $lock swaylock -fF -i $bg_image
 set $reset-displays $HOME/.config/bin/reset-displays.sh
@@ -15,15 +15,11 @@ exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG
 exec systemctl --user start xdg-desktop-portal xdg-desktop-portal-wlr
 
 
-# Gaming mode ;) TODO (jyu) should be exec only when the service is not there.
+# Gaming and movie mode ;) 
 # dpms management
-exec_always swayidle -w \
-  timeout 600 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-  timeout 800 '$lock' \
-  timeout 1000 'systemctl suspend' \
-  before-sleep '$lock'
+exec_always $HOME/.config/bin/swayidle.sh
 # turnoff the eye protection
-exec_always wlsunset -l 47.37 -L 8.55 -t 3000 # zurich 47.37/8.55
+exec_always sh -c 'pkill -x wlsunset; exec wlsunset -l 47.37 -L 8.55 -t 3000'
 
 # layout
 default_border none
@@ -52,12 +48,12 @@ input type:keyboard {
 }
 
 # startup
-exec $browser
+# exec $browser
 exec sleep 5; systemctl --user start kanshi.service
 exec swaybg -i $bg_image -m fill
 exec nm-applet
 exec waybar > $HOME/.cache/waybar.log 2>&1
-exec xremap $xremap
+exec_always sh -c 'pkill -x xremap; xremap --watch=device $xremap_config'
 
 # file to XDG runtime dir
 exec echo "enabled" > $xdg_runtime_dir/touchpad-state

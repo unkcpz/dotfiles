@@ -1,7 +1,20 @@
 keymap:
-  - name: "Left Win + h/l/g/c (I use dvorak xremap use orig keycode) to Left/Right/Down/Up Arrow"
+  # Built-in laptop keyboard
+  - name: "Laptop keyboard navigation"
+    device:
+      not: "8BitDo Retro Keyboard"
     remap:
       Super_L-j: left
       Super_L-p: right
       Super_L-u: Down
       Super_L-i: Up
+
+  # External 8BitDo keyboard
+  - name: "8BitDo keyboard navigation"
+    device:
+      only: "8BitDo Retro Keyboard"
+    remap:
+      Super-j: left
+      Super-p: right
+      Super-u: down
+      Super-i: up
