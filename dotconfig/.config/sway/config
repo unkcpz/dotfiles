@@ -52,7 +52,7 @@ input type:keyboard {
 }
 
 # startup
-exec $browser
+# exec $browser
 exec sleep 5; systemctl --user start kanshi.service
 exec swaybg -i $bg_image -m fill
 exec nm-applet
